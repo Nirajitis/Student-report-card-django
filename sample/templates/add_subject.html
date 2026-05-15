@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Add Subject
+{% endblock %}
+
+{% block content %}
+
+<h1>Add Subject</h1>
+
+<div class="top-buttons">
+    <a href="/add-student/">
+        <button type="button">Add Student</button>
+    </a>
+
+    <a href="/add-marks/">
+        <button type="button">Add Marks</button>
+    </a>
+</div>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <input type="text"
+           name="name"
+           placeholder="Subject Name">
+
+    <button type="submit">
+        Save Subject
+    </button>
+
+</form>
+
+{% endblock %}

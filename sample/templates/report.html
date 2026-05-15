@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Report Card
+{% endblock %}
+
+{% block content %}
+
+<h1>Student Report Card</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <input type="text"
+           name="name"
+           placeholder="Enter Student Name">
+
+    <input type="number"
+           name="roll_no"
+           placeholder="Enter Roll Number">
+
+    <button type="submit">
+        View Result
+    </button>
+
+</form>
+
+{% if data %}
+
+    {% if data == "No student found" %}
+
+        <div class="message">
+            No student found.
+        </div>
+
+    {% else %}
+
+        <table>
+
+            <tr>
+                <th>Subject</th>
+                <th>Marks</th>
+            </tr>
+
+            {% for mark in data %}
+
+            <tr>
+                <td>{{ mark.subject.name }}</td>
+                <td>{{ mark.marks }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    {% endif %}
+
+{% endif %}
+
+{% endblock %}
